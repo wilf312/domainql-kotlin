@@ -38,7 +38,7 @@ internal fun KProperty<*>.getPropertyDescription(parentClass: KClass<*>): String
     this.getGraphQLDescription() ?: getConstructorParameter(parentClass)?.getGraphQLDescription()
 
 internal fun KProperty<*>.getPropertyName(parentClass: KClass<*>): String? =
-    this.getGraphQLName() ?: getConstructorParameter(parentClass)?.getGraphQLName() ?: this.name
+    (this.getGraphQLName() ?: getConstructorParameter(parentClass)?.getGraphQLName() ?: this.name).domainName()
 
 internal fun KProperty<*>.getPropertyAnnotations(parentClass: KClass<*>): List<Annotation> =
     this.annotations.union(getConstructorParameter(parentClass)?.annotations.orEmpty()).toList()

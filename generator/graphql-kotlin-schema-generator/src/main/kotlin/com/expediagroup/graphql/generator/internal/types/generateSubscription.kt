@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.internal.types
 
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.TopLevelObject
 import com.expediagroup.graphql.generator.exceptions.ConflictingFieldsException
@@ -31,7 +32,7 @@ internal fun generateSubscriptions(generator: SchemaGenerator, subscriptions: Li
     }
 
     val subscriptionBuilder = GraphQLObjectType.Builder()
-    subscriptionBuilder.name(generator.config.topLevelNames.subscription)
+    subscriptionBuilder.name(generator.config.topLevelNames.subscription.domainName())
 
     for (subscription in subscriptions) {
         val kClass = subscription.kClass
@@ -50,7 +51,7 @@ internal fun generateSubscriptions(generator: SchemaGenerator, subscriptions: Li
                     throw InvalidSubscriptionTypeException(kClass, it)
                 }
 
-                val function = generateFunction(generator, kClass, it, generator.config.topLevelNames.subscription, subscription.obj)
+                val function = generateFunction(generator, kClass, it, generator.config.topLevelNames.subscription.domainName(), subscription.obj)
                 val functionFromHook = generator.config.hooks.didGenerateSubscriptionField(kClass, it, function)
                 if (subscriptionBuilder.hasField(functionFromHook.name)) {
                     throw ConflictingFieldsException("Subscription(class: ${subscription.kClass})", it.name)

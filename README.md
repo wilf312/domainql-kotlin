@@ -1,3 +1,31 @@
+# DomainQL for GraphQL Kotlin
+
+This fork generates [DomainQL SDL](https://github.com/wilf312/domainql-spec)
+from Kotlin classes. Use the schema generator's existing `toSchema` function
+and `com.expediagroup.graphql.generator.extensions.print`.
+
+```kotlin
+enum class 状態 { 発送済 }
+data class 受注(val 客户: String, val 상태: 状態)
+class Queries {
+    fun 注文(番号: String) = 受注(番号, 状態.発送済)
+}
+
+val schema = toSchema(config = config, queries = listOf(TopLevelObject(Queries())))
+val sdl = schema.print()
+```
+
+Set `config` to a SchemaGeneratorConfig covering your model package.
+Use `@GraphQLName` when Kotlin cannot spell a name directly.
+The SDL generator plugin uses this same print extension.
+
+GraphQL Java requires ASCII builder names. The schema stores encoded names
+internally and the print extension restores them in SDL. Raw introspection,
+direct SchemaPrinter calls and query execution on GraphQL Java do not provide
+native DomainQL support. Use the exported SDL for client type generation.
+
+## Upstream documentation
+
 # GraphQL Kotlin
 
 [![Continuous Integration](https://github.com/ExpediaGroup/graphql-kotlin/workflows/Continuous%20Integration/badge.svg)](https://github.com/ExpediaGroup/graphql-kotlin/actions?query=workflow%3A%22Continuous+Integration%22)

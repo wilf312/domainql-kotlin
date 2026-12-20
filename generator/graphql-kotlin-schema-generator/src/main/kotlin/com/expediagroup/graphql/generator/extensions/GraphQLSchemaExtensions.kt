@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.extensions
 
+import com.expediagroup.graphql.generator.internal.extensions.restoreDomainNames
 import com.expediagroup.graphql.generator.semantic.semanticIntrospectionFilter
 import graphql.Directives
 import graphql.schema.GraphQLSchema
@@ -59,4 +60,4 @@ fun GraphQLSchema.print(
                 val semanticIntrospection = semanticIntrospectionFilter(this)
                 if (includeIntrospectionTypes || semanticIntrospection == null) options else options.includeSchemaElement(semanticIntrospection)
             }
-    ).print(this)
+    ).print(this).restoreDomainNames()

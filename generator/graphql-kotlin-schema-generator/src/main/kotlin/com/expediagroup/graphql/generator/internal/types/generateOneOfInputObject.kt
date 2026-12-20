@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.internal.types
 
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.annotations.GraphQLOneOfField
 import com.expediagroup.graphql.generator.annotations.GraphQLOneOfFieldType
@@ -57,7 +58,7 @@ internal fun generateOneOfInputObject(generator: SchemaGenerator, kClass: KClass
         validateGraphQLName(graphQLOneOfFieldAnnotation.fieldName, subClass)
 
         OneOfFieldMetadata(
-            graphQLOneOfFieldAnnotation.fieldName,
+            graphQLOneOfFieldAnnotation.fieldName.domainName(),
             graphQLOneOfFieldAnnotation.type,
             subClass
         )

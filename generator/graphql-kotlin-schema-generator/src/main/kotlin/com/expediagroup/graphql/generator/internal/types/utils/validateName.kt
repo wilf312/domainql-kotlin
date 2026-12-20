@@ -20,7 +20,11 @@ import com.expediagroup.graphql.generator.exceptions.InvalidGraphQLEnumValueExce
 import com.expediagroup.graphql.generator.exceptions.InvalidGraphQLNameException
 import kotlin.reflect.KClass
 
-internal val validGraphQLNameRegex = Regex("[_A-Za-z][_0-9A-Za-z]*")
+// DomainQL initial identifier repertoire, Unicode 17.0. Keep digits ASCII in numeric literals.
+private const val CJK = "ᄀ-하-ᅵᆨ-ᇂ가-힣々〇ぁ-ゖゝ-ゟァ-ヺー-ヿㇰ-ㇿ㐀-䶿一-鿿" +
+    """\x{20000}-\x{2A6DF}\x{2A700}-\x{2B81D}\x{2B820}-\x{2CEAD}\x{2CEB0}-\x{2EBE0}""" +
+    """\x{2EBF0}-\x{2EE5D}\x{30000}-\x{3134A}\x{31350}-\x{33479}"""
+internal val validGraphQLNameRegex = Regex("[_A-Za-z$CJK][_0-9A-Za-z$CJK\u3099\u309A０-９]*")
 
 /**
  * Throws an exception if passed in name is not a valid GraphQL name.
