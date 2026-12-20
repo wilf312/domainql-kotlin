@@ -33,6 +33,7 @@ jobs:
     uses: ./.github/workflows/graalvm-integration.yml
 
   release-notes:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:
