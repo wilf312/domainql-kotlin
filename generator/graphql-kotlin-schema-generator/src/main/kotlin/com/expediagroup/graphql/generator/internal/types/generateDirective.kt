@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.internal.types
 
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.directives.DirectiveMetaInformation
 import com.expediagroup.graphql.generator.exceptions.InvalidDirectiveLocationException
@@ -65,14 +66,14 @@ internal fun generateEnumValueDirectives(generator: SchemaGenerator, field: Fiel
         }
 
 private fun getDirective(generator: SchemaGenerator, directiveInfo: DirectiveMetaInformation): GraphQLAppliedDirective {
-    val directiveName = directiveInfo.effectiveName
+    val directiveName = directiveInfo.effectiveName.domainName()
     val directive = generator.directives.computeIfAbsent(directiveName) {
         val directiveFromHook = generator.config.hooks.willGenerateDirective(directiveInfo)
         val generatedDirective = if (directiveFromHook != null) {
             directiveFromHook
         } else {
             val builder = GraphQLDirective.newDirective()
-                .name(directiveInfo.effectiveName)
+                .name(directiveName)
                 .description(directiveInfo.directiveAnnotation.description)
                 .repeatable(directiveInfo.repeatable)
 
@@ -97,7 +98,7 @@ private fun getDirective(generator: SchemaGenerator, directiveInfo: DirectiveMet
             directive.toAppliedDirective()
                 .transform { builder ->
                     directiveInfo.directive.annotationClass.getValidProperties(generator.config.hooks).forEach { prop ->
-                        directive.getArgument(prop.name)
+                        directive.getArgument(prop.name.domainName())
                             ?.toAppliedArgument()
                             ?.transform { argumentBuilder ->
                                 val value = prop.call(directiveInfo.directive)
@@ -115,7 +116,7 @@ private fun getDirective(generator: SchemaGenerator, directiveInfo: DirectiveMet
 }
 
 private fun generateDirectiveArgument(prop: KProperty<*>, generator: SchemaGenerator): GraphQLArgument {
-    val propertyName = prop.name
+    val propertyName = prop.name.domainName()
     val type = generateGraphQLType(generator, prop.returnType, GraphQLKTypeMetadata(inputType = true, isDirective = true))
 
     // default directive argument values are unsupported

@@ -95,7 +95,7 @@ internal fun KClass<*>.getSimpleName(isInputClass: Boolean = false): String {
     return when {
         isInputClass && !skipSuffix -> if (name.endsWith(INPUT_SUFFIX, true)) name else "$name$INPUT_SUFFIX"
         else -> name
-    }
+    }.domainName()
 }
 
 internal fun KClass<*>.getQualifiedName(): String = this.qualifiedName.orEmpty()

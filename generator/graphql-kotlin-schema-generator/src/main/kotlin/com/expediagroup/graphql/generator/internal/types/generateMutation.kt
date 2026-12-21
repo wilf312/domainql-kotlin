@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.internal.types
 
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.TopLevelObject
 import com.expediagroup.graphql.generator.exceptions.ConflictingFieldsException
@@ -32,7 +33,7 @@ internal fun generateMutations(generator: SchemaGenerator, mutations: List<TopLe
     }
 
     val mutationBuilder = GraphQLObjectType.Builder()
-    mutationBuilder.name(generator.config.topLevelNames.mutation)
+    mutationBuilder.name(generator.config.topLevelNames.mutation.domainName())
 
     for (mutation in mutations) {
         if (mutation.kClass.isNotPublic()) {
@@ -45,7 +46,7 @@ internal fun generateMutations(generator: SchemaGenerator, mutations: List<TopLe
 
         mutation.kClass.getValidFunctions(generator.config.hooks)
             .forEach {
-                val function = generateFunction(generator, mutation.kClass, it, generator.config.topLevelNames.mutation, mutation.obj)
+                val function = generateFunction(generator, mutation.kClass, it, generator.config.topLevelNames.mutation.domainName(), mutation.obj)
                 val functionFromHook = generator.config.hooks.didGenerateMutationField(mutation.kClass, it, function)
                 if (mutationBuilder.hasField(functionFromHook.name)) {
                     throw ConflictingFieldsException("Mutation(class: ${mutation.kClass})", it.name)

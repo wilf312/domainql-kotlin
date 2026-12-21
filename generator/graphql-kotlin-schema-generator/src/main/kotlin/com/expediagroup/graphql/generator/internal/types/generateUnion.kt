@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.internal.types
 
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.annotations.GraphQLUnion
 import com.expediagroup.graphql.generator.exceptions.InvalidUnionException
@@ -41,7 +42,7 @@ internal fun generateUnion(generator: SchemaGenerator, kClass: KClass<*>, unionA
 }
 
 private fun generateUnionFromAnnotation(generator: SchemaGenerator, unionAnnotation: GraphQLUnion, kClass: KClass<*>, customUnionAnnotationClass: KClass<*>?): GraphQLUnionType {
-    val unionName = unionAnnotation.name
+    val unionName = unionAnnotation.name.domainName()
     validateGraphQLName(unionName, kClass)
 
     val builder = GraphQLUnionType.newUnionType()

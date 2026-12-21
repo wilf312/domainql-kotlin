@@ -16,6 +16,7 @@
 
 package com.expediagroup.graphql.generator.internal.types
 
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.TopLevelObject
 import com.expediagroup.graphql.generator.exceptions.ConflictingFieldsException
@@ -27,7 +28,7 @@ import graphql.schema.GraphQLObjectType
 
 internal fun generateQueries(generator: SchemaGenerator, queries: List<TopLevelObject>): GraphQLObjectType {
     val queryBuilder = GraphQLObjectType.Builder()
-    queryBuilder.name(generator.config.topLevelNames.query)
+    queryBuilder.name(generator.config.topLevelNames.query.domainName())
 
     for (query in queries) {
         if (query.kClass.isNotPublic()) {
@@ -40,7 +41,7 @@ internal fun generateQueries(generator: SchemaGenerator, queries: List<TopLevelO
 
         query.kClass.getValidFunctions(generator.config.hooks)
             .forEach {
-                val function = generateFunction(generator, query.kClass, it, generator.config.topLevelNames.query, query.obj)
+                val function = generateFunction(generator, query.kClass, it, generator.config.topLevelNames.query.domainName(), query.obj)
                 val functionFromHook = generator.config.hooks.didGenerateQueryField(query.kClass, it, function)
                 if (queryBuilder.hasField(functionFromHook.name)) {
                     throw ConflictingFieldsException("Query(class: ${query.kClass})", it.name)

@@ -28,4 +28,4 @@ internal fun KParameter.isNotOptionalNullable() = type.isMarkedNullable && !isOp
 
 @Throws(CouldNotGetNameOfKParameterException::class)
 internal fun KParameter.getName(): String =
-    this.getGraphQLName() ?: this.name ?: throw CouldNotGetNameOfKParameterException(this)
+    (this.getGraphQLName() ?: this.name ?: throw CouldNotGetNameOfKParameterException(this)).domainName()

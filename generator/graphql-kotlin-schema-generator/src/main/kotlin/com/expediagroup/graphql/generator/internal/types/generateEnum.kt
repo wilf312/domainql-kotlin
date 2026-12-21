@@ -18,6 +18,7 @@ package com.expediagroup.graphql.generator.internal.types
 
 import com.expediagroup.graphql.generator.SchemaGenerator
 import com.expediagroup.graphql.generator.directives.deprecatedDirectiveWithReason
+import com.expediagroup.graphql.generator.internal.extensions.domainName
 import com.expediagroup.graphql.generator.internal.extensions.getDeprecationReason
 import com.expediagroup.graphql.generator.internal.extensions.getGraphQLDescription
 import com.expediagroup.graphql.generator.internal.extensions.getGraphQLName
@@ -55,7 +56,7 @@ private fun getEnumValueDefinition(generator: SchemaGenerator, enum: Enum<*>, kC
     val name = valueField.getGraphQLName()
     validateGraphQLEnumValue(name, kClass)
 
-    valueBuilder.name(name)
+    valueBuilder.name(name.domainName())
     valueBuilder.value(enum)
 
     generateEnumValueDirectives(generator, valueField, kClass.getSimpleName()).forEach {

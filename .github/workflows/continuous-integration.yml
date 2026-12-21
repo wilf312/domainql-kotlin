@@ -9,30 +9,56 @@ on:
       - 'website/**'
 
 jobs:
+  domainql-schema-generator:
+    if: github.repository == 'wilf312/domainql-kotlin'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Test the DomainQL schema generator
+        run: ./gradlew :graphql-kotlin-schema-generator:test
+
   build-libraries:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     uses: ./.github/workflows/build-libraries.yml
 
   plugin-integration:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     needs: build-libraries
     uses: ./.github/workflows/plugin-it.yml
 
   build-examples:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     needs: build-libraries
     uses: ./.github/workflows/build-examples.yml
 
   federation-integration:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     needs: build-libraries
     uses: ./.github/workflows/federation-integration.yml
 
   http-spec-compliance:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     needs: build-libraries
     uses: ./.github/workflows/http-spec-compliance.yml
     
   graalvm-integration:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     needs: build-libraries
     uses: ./.github/workflows/graalvm-integration.yml
 
   release-notes:
+    if: github.repository == 'ExpediaGroup/graphql-kotlin'
     timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:
